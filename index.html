@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta Secreta by leo</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:url("bg.jpg") center center/cover no-repeat fixed;
+    height:100vh;
+}
+
+.screen{
+    display:none;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.active{
+    display:flex;
+}
+
+.password-screen{
+    flex-direction:column;
+    background:rgba(0,0,0,.45);
+    backdrop-filter:blur(4px);
+}
+
+.password-box{
+    background:rgba(15,15,15,.55);
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(0,0,0,.6);
+}
+
+.password-box h2{
+    color:white;
+    font-size:38px;
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+.input-display{
+    color:white;
+    font-size:30px;
+    letter-spacing:12px;
+    margin-bottom:25px;
+}
+
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,70px);
+    gap:15px;
+    justify-content:center;
+}
+
+.key{
+    width:70px;
+    height:70px;
+    border:none;
+    border-radius:15px;
+    background:#660000;
+    color:white;
+    font-size:24px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.key:hover{
+    background:#8B0000;
+    transform:scale(1.08);
+    box-shadow:0 0 18px #ff0000;
+}
+
+.notepadScreen{
+    background:rgba(0,0,0,.35);
+}
+
+.notepad{
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(15px);
+    padding:35px;
+    border-radius:20px;
+    width:90%;
+    max-width:650px;
+    font-family:'Segoe UI',sans-serif;
+    line-height:1.8;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+.notepad h3{
+    color:#8B0000;
+    margin-bottom:10px;
+}
+
+.notepad h4{
+    margin-bottom:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="passwordScreen" class="screen password-screen active">
+
+<div class="password-box">
+
+<h2>🔒 Acceso Privado</h2>
+
+<div id="inputDisplay" class="input-display">....</div>
+
+<div class="keypad">
+
+<button class="key" onclick="enterDigit('1')">1</button>
+<button class="key" onclick="enterDigit('2')">2</button>
+<button class="key" onclick="enterDigit('3')">3</button>
+
+<button class="key" onclick="enterDigit('4')">4</button>
+<button class="key" onclick="enterDigit('5')">5</button>
+<button class="key" onclick="enterDigit('6')">6</button>
+
+<button class="key" onclick="enterDigit('7')">7</button>
+<button class="key" onclick="enterDigit('8')">8</button>
+<button class="key" onclick="enterDigit('9')">9</button>
+
+<div></div>
+
+<button class="key" onclick="enterDigit('0')">0</button>
+
+<div></div>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="notepadScreen" class="screen notepadScreen">
+
+<div class="notepad">
+
+<h3>📅 05 Julio 2026</h3>
+
+<h4>💌 Mi amor bello</h4>
+
+<p>
+Amor contigo entendi que el amor no siempre debe ser perfecto para ser real,
+que a veces lo mas bonito de estar con la persona que mas amas.
+Y esa persona eres tu,para:tu eres mi lugar seguro,mi calma y mi sonrisa mas sincera.
+
+
+</p>
+
+<p>
+No se como explicarlo exactamente,pero contigo todo se siente diferente,
+mas bonito,mas ligero,mas verdadero.Y si algun dia dudo de algo,nunca sera 
+lo que siento por ti.
+</p>
+
+<p>
+No te prometo n camino sin problemas,pero si una compañia sincera,un cariño 
+que no se esconde y un amor que elige quedarse,incluso en los dias dificiles.
+Gracias por existir,por llegar a mi via y por hacerla sentir especial y acompañada.
+</p>
+
+<p>
+Ojala pudieras ver mi mente para que veas como me enamore hasta de las letras de tu
+nombre,me enamore de tus ojos..esos dulces y bellos ojos que me hacen mas fuerte,
+de tu hermosa sonrisa...me enamore de tu voz.. aquella que hace que los minutos se 
+conviertan en horas junto a ti.
+<p>
+
+<p>
+❤️ Te amo muchísimo ❤️
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const correctPassword="2808";
+let input="";
+
+function enterDigit(number){
+
+if(input.length<4){
+input+=number;
+}
+
+document.getElementById("inputDisplay").textContent=input.padEnd(4,"•");
+
+if(input.length===4){
+
+if(input===correctPassword){
+
+document.getElementById("passwordScreen").classList.remove("active");
+document.getElementById("notepadScreen").classList.add("active");
+
+}else{
+
+alert("Contraseña incorrecta");
+
+input="";
+document.getElementById("inputDisplay").textContent="••••";
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
